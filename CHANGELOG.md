@@ -1,3 +1,14 @@
+## [1.68.0](https://github.com/wmfs/cardscript-extract-defaults/compare/v1.67.0...v1.68.0) (2026-12-08)
+
+### New Feature(s) :rocket:
+
+* [sc-34700] Address picker (Input.Address) and consistent map pins and popups ([#392](https://github.com/wmfs/cardscript-extract-defaults/issues/392)) ([823329a](https://github.com/wmfs/cardscript-extract-defaults/commit/823329abc12a7a2b64e9829eb387046e763a2b97))
+
+### CICD Configuration Changes :construction_worker:
+
+* add tymly-ci commit check [sc-34622] ([654d2b8](https://github.com/wmfs/cardscript-extract-defaults/commit/654d2b8f09dc300fdcc157d1ccbc0cd5b75cd73c))
+* use wmfs/tymly-ci@1 [sc-34622] ([#391](https://github.com/wmfs/cardscript-extract-defaults/issues/391)) ([627c9d0](https://github.com/wmfs/cardscript-extract-defaults/commit/627c9d072c66f69d902f3a1e779b5bde41a11172))
+
 ## [1.67.0](https://github.com/wmfs/cardscript-extract-defaults/compare/v1.66.0...v1.67.0) (2026-11-02)
 
 ### Build system dependencies :hammer:
