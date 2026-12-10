@@ -75,17 +75,6 @@ describe('Run some Cardscript default-extracting tests', function () {
         textMultiline: 'isMultiline: true',
         time: null,
         textEditor: 'editor: true',
-        inputAddress: null,
-        addressLabel: null,
-        selectedAddress: null,
-        cannotFindAddress: false,
-        latitude: null,
-        longitude: null,
-        addressLine1: null,
-        addressLine2: null,
-        townOrCity: null,
-        county: null,
-        postcode: null,
         inputSignatureOpenModal: false,
         inputTelephoneNumber: null,
         listMultiSelection: [],
@@ -237,5 +226,27 @@ describe('Run some Cardscript default-extracting tests', function () {
         }
       }
     })
+  })
+})
+
+describe('Plugin element defaults', () => {
+  const KEY = Symbol.for('wmfs.cardscript.plugins')
+
+  before(() => {
+    globalThis[KEY] = globalThis[KEY] || { elements: new Map(), version: 0 }
+    globalThis[KEY].elements.set('Test.Widget', {
+      type: 'Test.Widget',
+      plugin: 'test',
+      schema: {},
+      builder: () => '',
+      defaults: element => ({ [element.id]: null, [`${element.id}Open`]: false })
+    })
+  })
+  after(() => globalThis[KEY].elements.delete('Test.Widget'))
+
+  it('uses the plugin defaults, which can cover several data keys', async () => {
+    const result = await extractDefaults({ type: 'AdaptiveCard', body: [{ type: 'Test.Widget', id: 'w', value: 'ignored' }] })
+    expect(result.rootView.w).to.equal(null)
+    expect(result.rootView.wOpen).to.equal(false)
   })
 })
