@@ -1,3 +1,14 @@
+## [1.69.0](https://github.com/wmfs/cardscript-extract-defaults/compare/v1.68.0...v1.69.0) (2026-12-11)
+
+### New Feature(s) :rocket:
+
+* cardscript plugins; Input.Address moves to tymly-address-picker [sc-34960] ([#395](https://github.com/wmfs/cardscript-extract-defaults/issues/395)) ([4d9b629](https://github.com/wmfs/cardscript-extract-defaults/commit/4d9b629b84c794c780ad3e9b896e3674018d7ff7))
+
+### Build system dependencies :hammer:
+
+* **deps-dev:** update dependency cz-conventional-changelog to v6 ([#393](https://github.com/wmfs/cardscript-extract-defaults/issues/393)) ([17574bd](https://github.com/wmfs/cardscript-extract-defaults/commit/17574bdefc3532102fddbda13ce0db67731448f3))
+* **deps-dev:** update dependency semantic-release to v26 ([#394](https://github.com/wmfs/cardscript-extract-defaults/issues/394)) ([6506211](https://github.com/wmfs/cardscript-extract-defaults/commit/6506211610c84ed95e20c463f14166dbf1b2fdbf))
+
 ## [1.68.0](https://github.com/wmfs/cardscript-extract-defaults/compare/v1.67.0...v1.68.0) (2026-12-08)
 
 ### New Feature(s) :rocket:
