@@ -83,23 +83,6 @@ describe('Run some Cardscript default-extracting tests', function () {
         name: null,
         number: null,
         numberWithMinMax: null,
-        inputApiLookup: {
-          loading: false,
-          params: {
-            searchQuery: null,
-            sortBy: 'MOST_RECENT'
-          },
-          results: [],
-          pagination: {
-            page: 1,
-            totalPages: 0,
-            limit: 10,
-            offset: 0
-          },
-          summary: {
-            totalHits: 0
-          }
-        },
         treeMulti: [
           {
             children: [
@@ -248,5 +231,33 @@ describe('Plugin element defaults', () => {
     const result = await extractDefaults({ type: 'AdaptiveCard', body: [{ type: 'Test.Widget', id: 'w', value: 'ignored' }] })
     expect(result.rootView.w).to.equal(null)
     expect(result.rootView.wOpen).to.equal(false)
+  })
+})
+
+describe('Lookup defaults (sc-35263)', () => {
+  const lookup = { type: 'Action.Execute', id: 'people', stateMachineName: 'a_1_0', ctxPaths: { results: 'rows', totalHits: 'count' }, resultsPerPage: 10 }
+  const state = {
+    results: [],
+    summary: { totalHits: 0 },
+    pagination: { page: 1, offset: 0, limit: 10, totalPages: 0 },
+    loading: false,
+    searched: false
+  }
+
+  it('a lookup in the body starts with no results on page 1', async () => {
+    const result = await extractDefaults({ type: 'AdaptiveCard', body: [{ type: 'ColumnSet', columns: [{ type: 'Column', items: [lookup] }] }] })
+    expect(result.rootView.people).to.eql(state)
+  })
+
+  it('a lookup in an ActionSet or the card actions too', async () => {
+    const inSet = await extractDefaults({ type: 'AdaptiveCard', body: [{ type: 'ActionSet', actions: [lookup] }] })
+    const inActions = await extractDefaults({ type: 'AdaptiveCard', body: [], actions: [lookup] })
+    expect(inSet.rootView.people).to.eql(state)
+    expect(inActions.rootView.people).to.eql(state)
+  })
+
+  it('an Action.Execute without ctxPaths has no state', async () => {
+    const result = await extractDefaults({ type: 'AdaptiveCard', body: [{ type: 'ActionSet', actions: [{ type: 'Action.Execute', id: 'plain', stateMachineName: 'a_1_0' }] }] })
+    expect(result.rootView.plain).to.equal(undefined)
   })
 })
