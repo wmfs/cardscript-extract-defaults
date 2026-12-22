@@ -235,7 +235,7 @@ describe('Plugin element defaults', () => {
 })
 
 describe('Lookup defaults (sc-35263)', () => {
-  const lookup = { type: 'Action.ApiLookup', id: 'people', stateMachineName: 'a_1_0', ctxPaths: { results: 'rows', totalHits: 'count' }, resultsPerPage: 10 }
+  const lookup = { type: 'Action.Execute', id: 'people', stateMachineName: 'a_1_0', ctxPaths: { results: 'rows', totalHits: 'count' }, resultsPerPage: 10 }
   const state = {
     results: [],
     summary: { totalHits: 0 },
@@ -256,8 +256,8 @@ describe('Lookup defaults (sc-35263)', () => {
     expect(inActions.rootView.people).to.eql(state)
   })
 
-  it('an Action.ApiLookup without ctxPaths has no state', async () => {
-    const result = await extractDefaults({ type: 'AdaptiveCard', body: [{ type: 'ActionSet', actions: [{ type: 'Action.ApiLookup', id: 'plain', stateMachineName: 'a_1_0' }] }] })
+  it('an Action.Execute without ctxPaths has no state', async () => {
+    const result = await extractDefaults({ type: 'AdaptiveCard', body: [{ type: 'ActionSet', actions: [{ type: 'Action.Execute', id: 'plain', stateMachineName: 'a_1_0' }] }] })
     expect(result.rootView.plain).to.equal(undefined)
   })
 })
