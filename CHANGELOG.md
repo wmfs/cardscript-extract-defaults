@@ -1,3 +1,14 @@
+## [1.71.0](https://github.com/wmfs/cardscript-extract-defaults/compare/v1.70.0...v1.71.0) (2026-12-30)
+
+### New Feature(s) :rocket:
+
+* [sc-34883] Input.Text, Email, TelephoneNumber and Name: style, autocomplete, character count and schema clean-up ([#400](https://github.com/wmfs/cardscript-extract-defaults/issues/400)) ([392a0ce](https://github.com/wmfs/cardscript-extract-defaults/commit/392a0ce2d387253a875d788cdab1634e9a38da12))
+
+### Build system dependencies :hammer:
+
+* **deps-dev:** update dependency @wmfs/cardscript-examples to v1.27.0 ([#402](https://github.com/wmfs/cardscript-extract-defaults/issues/402)) ([a60efd5](https://github.com/wmfs/cardscript-extract-defaults/commit/a60efd5408bd35e8a7d42fe8264f0bfe822d6f9b))
+* **deps-dev:** update dependency semantic-release to v26.0.3 ([#403](https://github.com/wmfs/cardscript-extract-defaults/issues/403)) ([3f76e2a](https://github.com/wmfs/cardscript-extract-defaults/commit/3f76e2aa010f5a27b0fb5e5b0b0e2fb083b5159e))
+
 ## [1.70.0](https://github.com/wmfs/cardscript-extract-defaults/compare/v1.69.0...v1.70.0) (2026-12-22)
 
 ### New Feature(s) :rocket:
