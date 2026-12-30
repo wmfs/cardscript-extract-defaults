@@ -1,3 +1,14 @@
+## [1.70.0](https://github.com/wmfs/cardscript-extract-defaults/compare/v1.69.0...v1.70.0) (2026-12-22)
+
+### New Feature(s) :rocket:
+
+* [sc-35263] Retire Input.ApiLookup: move cards to independent inputs and Action.ApiLookup ([#401](https://github.com/wmfs/cardscript-extract-defaults/issues/401)) ([d40c884](https://github.com/wmfs/cardscript-extract-defaults/commit/d40c884ad3d4bab217a733f3e820ea8355e4467e))
+
+### Build system dependencies :hammer:
+
+* **deps-dev:** update dependency @wmfs/cardscript-examples to v1.24.0 ([#396](https://github.com/wmfs/cardscript-extract-defaults/issues/396)) ([2ecd490](https://github.com/wmfs/cardscript-extract-defaults/commit/2ecd4907a33032b0ae2fde4493199a15a4095f49))
+* **deps-dev:** update devdependencies (non-major) ([#397](https://github.com/wmfs/cardscript-extract-defaults/issues/397)) ([095b09c](https://github.com/wmfs/cardscript-extract-defaults/commit/095b09c41f9462bab00b667be54d9e53654ef0af))
+
 ## [1.69.0](https://github.com/wmfs/cardscript-extract-defaults/compare/v1.68.0...v1.69.0) (2026-12-11)
 
 ### New Feature(s) :rocket:
