@@ -261,3 +261,27 @@ describe('Lookup defaults (sc-35263)', () => {
     expect(result.rootView.plain).to.equal(undefined)
   })
 })
+
+describe('Dates and times (sc-34894)', () => {
+  const defaultsOf = async element => (await extractDefaults({ type: 'AdaptiveCard', body: [{ id: 'a', ...element }] })).rootView
+
+  it('$TODAY is the date and time the card opens', async () => {
+    for (const type of ['Input.Date', 'Input.DateTime']) {
+      const before = new Date()
+      const { a } = await defaultsOf({ type, value: '$TODAY' })
+      expect(a).to.be.a('date')
+      expect(a - before).to.be.within(0, 5000)
+    }
+  })
+
+  it('boxes for day, month and year keep nothing beside the date', async () => {
+    const values = await defaultsOf({ type: 'Input.Date', style: 'boxes', value: '2026-01-31' })
+    expect(Object.keys(values).filter(k => !k.startsWith('$'))).to.eql(['a'])
+    expect(values.a).to.equal('2026-01-31')
+  })
+
+  it('a date range starts with both of its answers empty', async () => {
+    const values = await defaultsOf({ type: 'Input.DateRange', startId: 'from', endId: 'to' })
+    expect(Object.entries(values).filter(([k]) => !k.startsWith('$'))).to.eql([['from', null], ['to', null]])
+  })
+})
